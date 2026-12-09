@@ -3,10 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>脚本拦截看板</title>
+    <title>脚本拦截看板 · 现场简报</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310233f'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v2.5H8zm0 6h11v2.5H8z' fill='white'/%3E%3C/svg%3E" />
+    <style>
+      .portal-nav { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px 20px; background: #10233f; }
+      .portal-nav a { color: #dbe7ff; text-decoration: none; padding: 6px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+      .portal-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .portal-bulletin { max-width: 1080px; margin: 20px auto 0; padding: 0 20px; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+      .portal-bulletin-card { background: #fff; border: 1px solid #d8dee8; border-radius: 12px; padding: 18px 22px; box-shadow: 0 1px 2px rgba(16,35,63,.05); }
+      .portal-bulletin-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .portal-bulletin-head h2 { font-size: 18px; margin: 0; color: #1f2733; letter-spacing: 0; }
+      .portal-bulletin-meta { color: #5d6b7e; font-size: 12.5px; word-break: break-all; }
+      .portal-bulletin-article { border: 1px solid #d8dee8; border-radius: 8px; padding: 16px 18px; background: #fcfdff; overflow-wrap: anywhere; color: #1f2733; font-size: 15px; line-height: 1.7; }
+      .portal-bulletin-article p { margin: 0 0 .8em; }
+      .portal-bulletin-article p:last-child { margin-bottom: 0; }
+      .portal-bulletin-article strong, .portal-bulletin-article b { font-weight: 700; }
+      .portal-bulletin-article em { font-style: italic; }
+      .portal-bulletin-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .portal-btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; }
+      .portal-btn.secondary { background: #fff; color: #1d4ed8; }
+    </style>
   </head>
-  <body><nav><a href="/desk.html">编辑现场简报</a></nav>
+  <body>
+    <nav class="portal-nav" aria-label="现场简报入口">
+      <a href="/bulletin.html">已发布简报（通常入口）</a>
+      <a href="/review.html">审读已批准记录</a>
+      <a href="/desk.html">现场简报编辑台 / 长稿恢复</a>
+    </nav>
+
+    <section class="portal-bulletin" aria-labelledby="portal-bulletin-title">
+      <div class="portal-bulletin-card">
+        <div class="portal-bulletin-head">
+          <h2 id="portal-bulletin-title">最新现场简报</h2>
+          <span class="portal-bulletin-meta" id="portal-bulletin-meta" data-testid="portal-bulletin-meta"></span>
+        </div>
+        <article class="portal-bulletin-article" id="portal-bulletin-article" data-testid="portal-bulletin-article" aria-label="最新已发布简报"></article>
+        <div class="portal-bulletin-actions">
+          <a class="portal-btn" id="portal-bulletin-more" href="/bulletin.html">打开完整发布页面</a>
+          <a class="portal-btn secondary" href="/review.html">按原记录审读</a>
+          <a class="portal-btn secondary" href="/desk.html">去编辑台</a>
+        </div>
+      </div>
+    </section>
+
     <div id="app"></div>
+    <script type="module" src="/portal-bulletin.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

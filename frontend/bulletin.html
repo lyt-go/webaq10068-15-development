@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报 · 已发布</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v2.5H8zm0 6h11v2.5H8z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles/bulletin.css" />
+  </head>
+  <body class="bb-page">
+    <header class="bb-topbar">
+      <h1>现场简报 · 已发布简报</h1>
+      <nav aria-label="站点导航">
+        <a href="./bulletin.html" aria-current="page" id="nav-bulletin">最新发布</a>
+        <a href="./review.html" id="nav-review">审读已批准记录</a>
+        <a href="./desk.html" id="nav-desk">编辑台</a>
+      </nav>
+    </header>
+
+    <main class="bb-main">
+      <section class="bb-panel" aria-labelledby="latest-title">
+        <h2 id="latest-title">最新一期简报</h2>
+        <p class="bb-meta" id="bulletin-meta" data-testid="bulletin-meta">正在读取…</p>
+        <article class="bb-article" id="bulletin" aria-label="已发布简报" data-testid="bulletin-article"></article>
+        <div class="bb-actions">
+          <a class="bb-btn secondary small" href="./review.html" id="to-review">按原记录审读已批准的简报</a>
+          <a class="bb-btn secondary small" href="./desk.html" target="_blank" rel="noopener">去编辑台</a>
+        </div>
+      </section>
+
+      <section class="bb-panel" aria-labelledby="archive-title">
+        <h2 id="archive-title">已批准记录（按原记录审读）</h2>
+        <p class="bb-help">每份保存成功并发布的简报都保留原记录编号；即使最新一期已更新，也可以在这里按原记录打开历史批准稿。</p>
+        <div class="bb-record-list" id="archive-list" data-testid="archive-list">
+          <p class="bb-empty">正在读取记录…</p>
+        </div>
+      </section>
+
+      <p class="bb-footer-note">已发布简报只显示正文与允许的排版；本机批注不会出现在这里。</p>
+    </main>
+
+    <script type="module" src="./bulletin-page.js"></script>
+  </body>
+</html>

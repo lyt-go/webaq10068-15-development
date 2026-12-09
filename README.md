@@ -70,3 +70,11 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `script-guard-desk:entries` 这一项，或调用 `resetModule(模块)`。
+
+## 现场简报与长稿恢复（独立纯静态页面）
+
+`frontend/` 下另有一套不依赖 Vue 的“现场简报”办理页面：编辑台 `/desk.html`、
+发布页 `/bulletin.html`、审读台 `/review.html`（根 `/` 也有最新简报小部件）。
+它实现“保存成功即发布”、跨窗口阅读、存储配额拒绝后的长稿恢复（IndexedDB
+保存失败记录与恢复稿，恢复稿关联原失败记录、取回不自动发布、明确提交后才发布，
+本机批注不进入发布渲染）。详见 [`frontend/BULLETIN.md`](./frontend/BULLETIN.md)。

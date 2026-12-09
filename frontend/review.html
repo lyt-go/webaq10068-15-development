@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>审读台 · 已批准记录</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v2.5H8zm0 6h11v2.5H8z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles/bulletin.css" />
+  </head>
+  <body class="bb-page">
+    <header class="bb-topbar">
+      <h1>审读台 · 已批准记录</h1>
+      <nav aria-label="站点导航">
+        <a href="./bulletin.html" id="nav-bulletin">最新发布</a>
+        <a href="./review.html" aria-current="page" id="nav-review">审读已批准记录</a>
+        <a href="./desk.html" id="nav-desk">编辑台 / 长稿恢复</a>
+      </nav>
+    </header>
+
+    <main class="bb-main">
+      <!-- 列表模式 -->
+      <section class="bb-panel" id="list-view" aria-labelledby="list-title">
+        <h2 id="list-title">已批准的简报记录</h2>
+        <p class="bb-help">审读员按原记录编号打开任意一期已批准简报；最新一期的入口在<a href="./bulletin.html">发布页面</a>。历史记录不会被后续发布覆盖。</p>
+        <div class="bb-record-list" id="record-list" data-testid="record-list">
+          <p class="bb-empty">正在读取记录…</p>
+        </div>
+      </section>
+
+      <!-- 按原记录审读模式 -->
+      <section class="bb-panel" id="detail-view" aria-labelledby="detail-title" hidden>
+        <div class="bb-detail-head">
+          <a class="bb-back" href="./review.html" id="back-to-list">← 返回记录列表</a>
+          <span class="bb-badge published" id="detail-status">已批准</span>
+        </div>
+        <h2 id="detail-title">按原记录审读</h2>
+        <p class="bb-meta" id="detail-meta" data-testid="detail-meta"></p>
+        <article class="bb-article" id="detail-article" aria-label="原记录正文" data-testid="detail-article"></article>
+        <div class="bb-actions">
+          <a class="bb-btn secondary small" href="./bulletin.html">打开最新发布页面</a>
+          <a class="bb-btn secondary small" href="./desk.html">前往编辑台</a>
+        </div>
+      </section>
+
+      <p class="bb-footer-note">审读页只渲染已发布正文与允许的排版；本机批注仅存于值班员的恢复稿中。</p>
+    </main>
+
+    <script type="module" src="./review.js"></script>
+  </body>
+</html>

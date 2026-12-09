@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>审读台 · 正在打开已批准记录</title>
+    <meta http-equiv="refresh" content="0; url=./review.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v2.5H8zm0 6h11v2.5H8z' fill='white'/%3E%3C/svg%3E" />
+    <script>
+      // 审读入口的兼容别名：统一跳到 /review.html（按原记录审读）。
+      var params = window.location.search;
+      window.location.replace('./review.html' + (params || ''));
+    </script>
+    <style>
+      body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; padding: 40px; color: #1f2733; }
+      a { color: #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <p>正在打开审读台… 如未自动跳转，请点击 <a href="./review.html">审读已批准记录</a>。</p>
+  </body>
+</html>

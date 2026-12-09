@@ -1,3 +1,80 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v2.5H8zm0 6h11v2.5H8z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles/bulletin.css" />
+  </head>
+  <body class="bb-page">
+    <header class="bb-topbar">
+      <h1>现场简报编辑台</h1>
+      <nav aria-label="站点导航">
+        <a href="./bulletin.html" id="nav-bulletin">打开已发布简报</a>
+        <a href="./review.html" id="nav-review">审读已批准记录</a>
+        <a href="/">脚本拦截看板</a>
+      </nav>
+    </header>
+
+    <main class="bb-main">
+      <section class="bb-panel" id="current-panel" aria-labelledby="current-title">
+        <h2 id="current-title">当前已发布简报</h2>
+        <p class="bb-meta" id="current-meta">正在读取…</p>
+        <article class="bb-article" id="published" aria-label="当前已发布简报"></article>
+        <div class="bb-actions">
+          <a class="bb-btn secondary small" href="./bulletin.html" target="_blank" rel="noopener" id="open-published-page">在发布页面打开（另一窗口）</a>
+          <a class="bb-btn secondary small" href="./review.html" target="_blank" rel="noopener" id="open-review-page">按原记录审读</a>
+        </div>
+      </section>
+
+      <section class="bb-panel" id="editor-panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">编辑简报</h2>
+        <div class="bb-session-line" id="session-line" data-testid="session-line">
+          当前为新稿。沿用办理方式：点击“保存简报”成功即发布为最新已发布简报。
+        </div>
+
+        <label class="bb-field-label" for="draft">简报正文</label>
+        <p class="bb-field-hint">按 HTML 录入，仅允许 p / strong / b / em / br 排版，其余标签会被剥离。</p>
+        <textarea class="bb-textarea" id="draft" name="draft" rows="14" spellcheck="false"
+          data-testid="draft-body" placeholder="在这里录入简报正文，例如：&lt;p&gt;&lt;strong&gt;加粗行&lt;/strong&gt;&lt;/p&gt;"></textarea>
+
+        <label class="bb-field-label" for="note">本机批注</label>
+        <p class="bb-field-hint">只保存在本机的可恢复稿里，用于接续编辑；已发布简报与审读页都不会显示批注内容。</p>
+        <textarea class="bb-textarea" id="note" name="note" rows="3" spellcheck="false"
+          data-testid="draft-note" placeholder="例如：待核实末段数据 / 值班交接备注……"></textarea>
+
+        <div class="bb-actions">
+          <button type="button" class="bb-btn" id="save" data-testid="save-draft">保存简报</button>
+          <button type="button" class="bb-btn secondary" id="submit" data-testid="submit-publish">明确提交发布</button>
+          <span class="bb-action-hint">“保存简报”保存成功即发布；从长稿恢复取回的稿子仍是待提交稿，请用“明确提交发布”。</span>
+        </div>
+
+        <div class="bb-notice" id="notice" role="status" aria-live="polite" data-testid="notice"></div>
+
+        <h3>正文排版预览（随输入更新，仅展示允许的排版）</h3>
+        <article class="bb-article" id="preview" aria-label="正文排版预览"></article>
+      </section>
+
+      <section class="bb-panel" id="recovery-panel" aria-labelledby="recovery-title" data-testid="recovery-panel">
+        <h2 id="recovery-title">
+          长稿恢复
+          <span class="bb-badge" id="pending-count" data-testid="pending-count">待处理 0</span>
+        </h2>
+        <p class="bb-help">
+          当浏览器给本站的存储空间被占满、保存被真实容量拒绝时，本次保存<strong>不会发布</strong>；
+          编辑台会留下“原失败记录”，并可据此生成关联的“可重开恢复稿”（含完整正文与本机批注）。
+          关掉原窗口后，在新窗口打开本页，从下面的列表点“恢复编辑”即可继续。取回恢复稿不会自动把它变成已批准稿。
+        </p>
+        <p class="bb-meta" id="pending-summary" data-testid="pending-summary"></p>
+        <div class="bb-rec-list" id="recovery-list" data-testid="recovery-list">
+          <p class="bb-empty">暂无被拒记录或恢复稿。</p>
+        </div>
+      </section>
+
+      <p class="bb-footer-note">现场简报 · 数据保存在本站浏览器存储中 · 保存成功即发布</p>
+    </main>
+
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>
